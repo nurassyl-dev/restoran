@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>ATELIER — Fine Dining Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06080E;
+  --card:rgba(255,255,255,.06);
+  --stroke:rgba(255,255,255,.12);
+  --text:rgba(255,255,255,.92);
+  --muted:rgba(255,255,255,.66);
+  --gold:#D6B25E;
+  --gold2:#F5E6B8;
+  --accent:#7C3AED;
+  --shadow:0 22px 70px rgba(0,0,0,.55);
+  --r:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,system-ui,Segoe UI,Arial;
+  background:
+    radial-gradient(900px 520px at 14% 12%, rgba(214,178,94,.20), transparent 62%),
+    radial-gradient(900px 520px at 88% 18%, rgba(124,58,237,.18), transparent 62%),
+    radial-gradient(800px 520px at 50% 112%, rgba(255,255,255,.06), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter: blur(14px);
+  background: rgba(6,8,14,.62);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 0;
+}
+.logo{
+  display:flex;gap:10px;align-items:center;
+  font-weight:900;letter-spacing:.28px;
+}
+.dot{
+  width:12px;height:12px;border-radius:999px;
+  background: linear-gradient(135deg,var(--gold),var(--gold2));
+  box-shadow:0 0 0 6px rgba(214,178,94,.12);
+}
+.menu{display:flex;gap:16px;align-items:center;color:var(--muted);font-weight:700}
+.menu a{padding:10px 12px;border-radius:12px}
+.menu a:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:12px 16px;border-radius:14px;
+  font-weight:900;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.06);
+  box-shadow:0 10px 26px rgba(0,0,0,.30);
+  transition:transform .15s ease, filter .15s ease, background .15s ease;
+  cursor:pointer;
+}
+.btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.09)}
+.btn.primary{
+  border:none;
+  background: linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#141414;
+}
+.btn.primary:hover{filter:brightness(1.03)}
+.btn.wa{
+  border:none;
+  background: linear-gradient(135deg,#16A34A,#22C55E);
+}
+
+/* Hero */
+.hero{padding:72px 0 28px}
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap:22px;
+  align-items:stretch;
+}
+.pill{
+  display:inline-flex;gap:10px;align-items:center;
+  padding:8px 12px;border-radius:999px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.10);
+  color:var(--muted);
+  font-weight:800;
+  width:fit-content;
+}
+h1{
+  font-size: clamp(34px, 4.4vw, 58px);
+  line-height:1.02;
+  margin:14px 0 12px;
+  letter-spacing:-.9px;
+}
+.lead{
+  font-size: clamp(15px, 1.35vw, 18px);
+  color:var(--muted);
+  line-height:1.6;
+  max-width:60ch;
+}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.kpis{
+  display:grid; grid-template-columns: repeat(3,1fr); gap:12px;
+  margin-top:22px;
+}
+.kpi{
+  padding:14px;border-radius:18px;
+  background: var(--card);
+  border:1px solid var(--stroke);
+  box-shadow: var(--shadow);
+}
+.kpi b{font-size:18px}
+.kpi small{display:block;color:var(--muted);margin-top:6px}
+
+/* Cards */
+.card{
+  background: var(--card);
+  border:1px solid var(--stroke);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  padding:18px;
+}
+.hero-card{position:relative;overflow:hidden}
+.hero-card:before{
+  content:"";
+  position:absolute;inset:-80px -80px auto auto;
+  width:220px;height:220px;border-radius:999px;
+  background: radial-gradient(circle at 30% 30%, rgba(214,178,94,.55), transparent 62%);
+}
+.badge{
+  display:inline-flex;gap:8px;align-items:center;
+  font-weight:900;font-size:13px;
+  padding:8px 10px;border-radius:12px;
+  background: rgba(214,178,94,.16);
+  border:1px solid rgba(214,178,94,.26);
+  width:fit-content;
+}
+.hero-card h3{margin:10px 0 8px;font-size:18px}
+.hero-card p{margin:0;color:var(--muted);line-height:1.5}
+.mini{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;
+}
+.mini .tile{
+  padding:14px;border-radius:18px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+}
+.mini b{display:block;margin-bottom:6px}
+.mini small{color:var(--muted);line-height:1.35}
+
+/* Sections */
+section{padding:34px 0}
+.section-title{
+  display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:14px
+}
+.section-title h2{margin:0;font-size:28px;letter-spacing:-.4px}
+.section-title p{margin:0;color:var(--muted);max-width:66ch;line-height:1.55}
+
+/* Grid */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+
+/* Feature */
+.icon{
+  width:44px;height:44px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  background: rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+}
+.feature h4{margin:10px 0 6px}
+.feature p{margin:0;color:var(--muted);line-height:1.5}
+
+/* Menu scroll */
+.menu-wrap{
+  display:flex;gap:14px;
+  overflow-x:auto;
+  padding-bottom:10px;
+  scroll-snap-type:x mandatory;
+}
+.menu-wrap::-webkit-scrollbar{height:8px}
+.menu-wrap::-webkit-scrollbar-thumb{
+  background: linear-gradient(135deg,var(--gold),var(--gold2));
+  border-radius:999px;
+}
+.menu-card{
+  min-width: 320px;
+  scroll-snap-align:start;
+}
+.menu-card .tag{
+  display:inline-flex;gap:8px;align-items:center;
+  padding:6px 10px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.06);
+  color:var(--muted);font-weight:900;font-size:12px;
+}
+.item{
+  display:flex;justify-content:space-between;gap:12px;
+  padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);
+}
+.item:last-child{border-bottom:none}
+.item b{font-weight:900}
+.item small{display:block;color:var(--muted);margin-top:4px;line-height:1.35}
+.price{color:var(--gold2);font-weight:900;white-space:nowrap}
+
+/* Gallery placeholders */
+.gallery{
+  display:grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap:14px;
+}
+.g1{min-height:320px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ph{
+  border-radius: var(--r);
+  border:1px solid rgba(255,255,255,.12);
+  background:
+    radial-gradient(800px 240px at 20% 20%, rgba(214,178,94,.18), transparent 60%),
+    radial-gradient(800px 240px at 90% 30%, rgba(124,58,237,.16), transparent 60%),
+    rgba(255,255,255,.03);
+  box-shadow: var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.ph:after{
+  content:"";
+  position:absolute;inset:0;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,.30));
+}
+.ph .label{
+  position:absolute;left:14px;bottom:12px;z-index:1;
+  padding:8px 10px;border-radius:14px;
+  background:rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.12);
+  font-weight:900;
+}
+
+/* Form */
+input, select{
+  width:100%;
+  padding:12px 12px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(0,0,0,.25);
+  color:var(--text);
+  outline:none;
+}
+input::placeholder{color:rgba(255,255,255,.55)}
+.small{font-size:12px;color:var(--muted);line-height:1.4}
+
+/* Animations */
+.fade{opacity:0;transform:translateY(10px);transition:all .7s ease}
+.fade.show{opacity:1;transform:none}
+
+footer{
+  padding:26px 0 44px;
+  color:var(--muted);
+  border-top:1px solid rgba(255,255,255,.06);
+}
+
+@media (max-width: 920px){
+  .hero-grid{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr;gap:10px}
+  .grid3{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .menu{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><span class="dot"></span> ATELIER</div>
+    <nav class="menu">
+      <a href="#about">О нас</a>
+      <a href="#menu">Меню</a>
+      <a href="#wine">Вина</a>
+      <a href="#gallery">Атмосфера</a>
+      <a href="#reserve">Бронь</a>
+    </nav>
+
+    <!-- ✅ ЗАМЕНИ НОМЕР -->
+    <a class="btn wa" target="_blank"
+       href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20забронировать%20столик%20в%20ATELIER">
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="fade">
+        <div class="pill">🍷 Fine dining • авторская кухня • живая атмосфера</div>
+        <h1>Вечер, который<br>
+          <span style="background:linear-gradient(135deg,var(--gold),var(--gold2));
+          -webkit-background-clip:text;background-clip:text;color:transparent;">
+          запомнится
+          </span>
+        </h1>
+        <p class="lead">
+          ATELIER — ресторан высокой кухни. Сезонные продукты, идеальная подача,
+          внимательный сервис и винная карта под любой вкус.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#reserve">Забронировать</a>
+
+          <!-- ✅ ЗАМЕНИ НОМЕР -->
+          <a class="btn wa" target="_blank"
+             href="https://wa.me/77000000000?text=Здравствуйте!%20Бронь%20столика%20на%20(дата%20/время)%20на%20(кол-во%20гостей)">
+            Написать в WhatsApp
+          </a>
+
+          <!-- ✅ ЗАМЕНИ INSTAGRAM -->
+          <a class="btn" target="_blank" href="https://instagram.com/">Instagram</a>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><b>Chef’s Table</b><small>особая посадка у кухни</small></div>
+          <div class="kpi"><b>Сезонно</b><small>меню обновляется регулярно</small></div>
+          <div class="kpi"><b>12+ вин</b><small>бокалами каждый день</small></div>
+        </div>
+      </div>
+
+      <div class="card hero-card fade">
+        <div class="badge">✨ Сегодня</div>
+        <h3>Рекомендация шефа</h3>
+        <p>Тёплый тартар из говядины • трюфельный соус • хрустящий бриошь.</p>
+        <div class="mini">
+          <div class="tile">
+            <b>⏱ Бронь</b>
+            <small>ответим быстро в WhatsApp</small>
+          </div>
+          <div class="tile">
+            <b>🥂 События</b>
+            <small>дегустации и ужины</small>
+          </div>
+          <div class="tile">
+            <b>🎶 Атмосфера</b>
+            <small>музыка и свет</small>
+          </div>
+          <div class="tile">
+            <b>📍 Алматы</b>
+            <small>центр города</small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-title">
+      <div>
+        <h2>О ресторане</h2>
+        <p>Вкус, сервис и эстетика. Мы делаем не просто ужин — мы делаем впечатление.</p>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div class="card feature fade">
+        <div class="icon">🍽️</div>
+        <h4>Авторская кухня</h4>
+        <p>Точное сочетание вкусов, идеальная подача, премиальные продукты.</p>
+      </div>
+      <div class="card feature fade">
+        <div class="icon">🤍</div>
+        <h4>Сервис</h4>
+        <p>Внимание к деталям: комфорт, рекомендации, идеальное сопровождение.</p>
+      </div>
+      <div class="card feature fade">
+        <div class="icon">🌿</div>
+        <h4>Сезонность</h4>
+        <p>Меню меняется под сезон — свежо, вкусно, современно.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="section-title">
+      <div>
+        <h2>Меню</h2>
+        <p><b>Листай вправо 👉</b> — блоки как у дорогих ресторанов.</p>
+      </div>
+    </div>
+
+    <div class="menu-wrap">
+      <div class="card menu-card fade">
+        <div class="tag">Signature</div>
+        <h3 style="margin:10px 0 6px">Закуски</h3>
+
+        <div class="item">
+          <div>
+            <b>Тартар из говядины</b>
+            <small>трюфель • бриошь • соус</small>
+          </div>
+          <div class="price">6 900 ₸</div>
+        </div>
+
+        <div class="item">
+          <div>
+            <b>Буррата</b>
+            <small>томаты • базилик • оливк. масло</small>
+          </div>
+          <div class="price">7 500 ₸</div>
+        </div>
+
+        <div class="item">
+          <div>
+            <b>Лосось гравлакс</b>
+            <small>цитрус • зелень • крем</small>
+          </div>
+          <div class="price">8 200 ₸</div>
+        </div>
+      </div>
+
+      <div class="card menu-card fade" style="border-color:rgba(214,178,94,.28)">
+        <div class="tag">Chef’s choice</div>
+        <h3 style="margin:10px 0 6px">Горячее</h3>
+
+        <div class="item">
+          <div>
+            <b>Стейк рибай</b>
+            <small>соус демиглас • гарнир</small>
+          </div>
+          <div class="price">14 900 ₸</div>
+        </div>
+
+        <div class="item">
+          <div>
+            <b>Дорадо на гриле</b>
+            <small>лимон • травы • овощи</small>
+          </div>
+          <div class="price">12 900 ₸</div>
+        </div>
+
+        <div class="item">
+          <div>
+            <b>Утиная грудка</b>
+            <small>ягодный соус • пюре</small>
+          </div>
+          <div class="price">13 500 ₸</div>
+        </div>
+      </div>
+
+      <div class="card menu-card fade">
+        <div class="tag">Sweet</div>
+        <h3 style="margin:10px 0 6px">Десерты</h3>
+
+        <div class="item">
+          <div>
+            <b>Шоколадный фондан</b>
+            <small>ваниль • мороженое</small>
+          </div>
+          <div class="price">4 500 ₸</div>
+        </div>
+
+        <div class="item">
+          <div>
+            <b>Чизкейк</b>
+            <small>ягоды • соус</small>
+          </div>
+          <div class="price">4 200 ₸</div>
+        </div>
+
+        <div class="item">
+          <div>
+            <b>Панна котта</b>
+            <small>цитрус • карамель</small>
+          </div>
+          <div class="price">3 900 ₸</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="small" style="margin-top:10px">
+      *Это пример меню. Если дашь реальные позиции — вставлю всё красиво.
+    </div>
+  </section>
+
+  <!-- WINE -->
+  <section id="wine">
+    <div class="section-title">
+      <div>
+        <h2>Винная карта</h2>
+        <p>Подбор под блюда, бокалами и бутылками. Сомелье поможет выбрать.</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card fade">
+        <h3 style="margin:0 0 6px">Бокалами</h3>
+        <div class="item"><div><b>Prosecco</b><small>сухое игристое</small></div><div class="price">2 900 ₸</div></div>
+        <div class="item"><div><b>Sauvignon Blanc</b><small>свежий аромат</small></div><div class="price">3 200 ₸</div></div>
+        <div class="item"><div><b>Pinot Noir</b><small>мягкий вкус</small></div><div class="price">3 900 ₸</div></div>
+      </div>
+
+      <div class="card fade">
+        <h3 style="margin:0 0 6px">Бутылками</h3>
+        <div class="item"><div><b>Chablis</b><small>элегантное белое</small></div><div class="price">19 000 ₸</div></div>
+        <div class="item"><div><b>Chianti Classico</b><small>классика Италии</small></div><div class="price">21 000 ₸</div></div>
+        <div class="item"><div><b>Champagne</b><small>премиум игристое</small></div><div class="price">45 000 ₸</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="section-title">
+      <div>
+        <h2>Атмосфера</h2>
+        <p>Тут будут реальные фото интерьера/блюд. Сейчас — стильные плейсхолдеры.</p>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <div class="ph g1 fade"><div class="label">Интерьер • мягкий свет</div></div>
+      <div class="g2">
+        <div class="ph fade"><div class="label">Подача • эстетика</div></div>
+        <div class="ph fade"><div class="label">Бар • коктейли</div></div>
+        <div class="ph fade"><div class="label">Десерт • signature</div></div>
+        <div class="ph fade"><div class="label">Chef’s table</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVE -->
+  <section id="reserve">
+    <div class="card fade">
+      <div class="section-title" style="margin:0 0 10px">
+        <div>
+          <h2>Забронировать стол</h2>
+          <p>Оставьте заявку — подтвердим бронь в WhatsApp.</p>
+        </div>
+      </div>
+
+      <div class="grid2" style="align-items:start">
+        <div>
+          <p style="margin:0;color:var(--muted);line-height:1.7">
+            📍 ✅ Адрес: Алматы, (вставь адрес)<br>
+            🕘 ✅ Время: ежедневно 12:00–00:00<br>
+            🎟 Дресс-код: smart casual<br>
+            📞 ✅ Телефон: +7 (700) 000-00-00
+          </p>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">
+            <!-- ✅ ЗАМЕНИ НОМЕР -->
+            <a class="btn wa" target="_blank"
+               href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20бронь%20на%20(дата%20/время)%20на%20(кол-во%20гостей)">
+              Написать в WhatsApp
+            </a>
+            <a class="btn" href="tel:+77000000000">Позвонить</a>
+          </div>
+
+          <div class="small" style="margin-top:10px">
+            *Хотите: отправку заявок в Telegram/Google Sheets — сделаю.
+          </div>
+        </div>
+
+        <form class="card" style="padding:14px" onsubmit="return sendReserve(event)">
+          <div style="display:grid;gap:10px">
+            <input required name="name" placeholder="Имя" />
+            <input required name="phone" placeholder="Телефон" />
+            <select name="guests">
+              <option value="2">2 гостя</option>
+              <option value="3-4">3–4 гостя</option>
+              <option value="5-6">5–6 гостей</option>
+              <option value="7+">7+ гостей</option>
+            </select>
+            <input required name="date" placeholder="Дата (например 20.12)" />
+            <input required name="time" placeholder="Время (например 20:00)" />
+            <button class="btn primary" type="submit">Отправить заявку</button>
+            <small id="msg" class="small"></small>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> ATELIER • Fine Dining • Kazakhstan</div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  // Reveal animations
+  const els = document.querySelectorAll('.fade');
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+    })
+  }, {threshold:.12});
+  els.forEach(el=>io.observe(el));
+
+  // Optional webhook for reservations (n8n/Make/server)
+  const RESERVE_WEBHOOK_URL = ""; // ✅ вставь сюда webhook если нужно
+
+  function sendReserve(e){
+    e.preventDefault();
+    const f = e.target;
+    const data = {
+      name: f.name.value,
+      phone: f.phone.value,
+      guests: f.guests.value,
+      date: f.date.value,
+      time: f.time.value,
+      page: "ATELIER",
+      createdAt: new Date().toISOString()
+    };
+    const msg = document.getElementById('msg');
+
+    if(!RESERVE_WEBHOOK_URL){
+      msg.textContent = "✅ Заявка отправлена! Мы подтвердим бронь в WhatsApp.";
+      f.reset();
+      return false;
+    }
+
+    fetch(RESERVE_WEBHOOK_URL, {
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify(data)
+    })
+    .then(()=>{ msg.textContent="✅ Отправлено! Мы подтвердим бронь в WhatsApp."; f.reset(); })
+    .catch(()=>{ msg.textContent="⚠️ Не отправилось. Напишите в WhatsApp."; });
+
+    return false;
+  }
+</script>
+</body>
+</html>
